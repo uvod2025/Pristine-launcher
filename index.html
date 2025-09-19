@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="openPage" class="game-button" style="margin-bottom: 32px; display:block; margin-left:auto; margin-right:auto;">Open</button>
+  <h1 class="title">Pristine Launcher</h1>
+  <div id="gameLinks" class="links-container"></div>
+  <script>
+    // "Open" button functionality
+    document.getElementById('openPage').onclick = function() {
+      const win = window.open("about:blank", "_blank");
+      if (!win) {
+        alert("Popup blocked! Please allow popups for this site.");
+        return;
+      }
+      // Get styles from styles.css
+      const styleLink = '<link rel="stylesheet" href="styles.css">';
+      // Get the script for game buttons
+      const script = `
+        <script>
+          function addGameLink(name, url) {
+            const btn = document.createElement('button');
+            btn.textContent = name;
+            btn.className = 'game-button';
+            btn.onclick = function() {
+              const win = window.open("about:blank", "_blank");
+              if (!win) {
+                alert("Popup blocked! Please allow popups for this site.");
+                return;
+              }
+              win.document.write(\`
+                <html>
+                  <head>
+                    <title>\${name}</title>
+                    <style>
+                      html, body { height: 100%; margin: 0; }
+                      iframe { width: 100%; height: 100%; border: none; }
+                    </style>
+                  </head>
+                  <body>
+                    <iframe src="\${url}" width="98%" height="98%"></iframe>
+                  </body>
+                </html>
+              \`);
+              win.document.close();
+            };
+            document.getElementById('gameLinks').appendChild(btn);
+          }
+          addGameLink("Ultrakill", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/ultrakill/index.html");
+          addGameLink("Deltarune Chapters", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/deltarune/index.html");
+          addGameLink("Undertale", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/undertale/index.html");
+          addGameLink("Hotline Miami", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/hotline-miami/index.html");
+          addGameLink("Pizza tower", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/pizza-tower/index.html");
+          addGameLink("Subway surfers", "https://rawcdn.githack.com/gabrieldj81/gamestorage/main/subway-surfers/index.html");
+          addGameLink("Omori", "https://rawcdn.githack.com/gabrieldj81/gamestorage2/main/omori/index.html");
+          addGameLink("BowMaster", "https://rawcdn.githack.com/gabrieldj81/gamestorage2/main/bowmasters/index.html");
+          addGameLink("Solar Smash", "https://rawcdn.githack.com/gabrieldj81/gamestorage2/main/solar-smash/index.html");
+
+        <\/script>
+      `;
+      // Write the page HTML to the new window
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <title>Pristine Launcher</title>
+          ${styleLink}
+        </head>
+        <body>
+          <h1 class="title">Pristine Games </h1> <h3 class="title">Developed by Van </h3>
+          <div id="gameLinks" class="links-container"></div>
+          ${script}
+        </body>
+        </html>
+      `);
+      win.document.close();
+    };
+
+    // Game launcher code (as before)
+    function addGameLink(name, url) {
+      const btn = document.createElement('button');
+      btn.textContent = name;
+      btn.className = 'game-button';
+      btn.onclick = function() {
+        const win = window.open("about:blank", "_blank");
+        if (!win) {
+          alert("Popup blocked! Please allow popups for this site.");
+          return;
+        }
+        win.document.write(`
+          <html>
+            <head>
+              <title>${name}</title>
+              <style>
+                html, body { height: 100%; margin: 0; }
+                iframe { width: 100%; height: 100%; border: none; }
+              </style>
+            </head>
+            <body>
+              <iframe src="${url}" width="98%" height="98%"></iframe>
+            </body>
+          </html>
+        `);
+        win.document.close();
+      };
+      document.getElementById('gameLinks').appendChild(btn);
+    }
+
+
+  </script>
+</body>
+</html>
