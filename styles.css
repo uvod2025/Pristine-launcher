@@ -1,0 +1,56 @@
+body {
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.title {
+  color: #5C6AC4;
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  text-align: center;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.links-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.game-button {
+  background: linear-gradient(90deg, #5C6AC4 0%, #6C63FF 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 1.2em;
+  font-weight: 500;
+  box-shadow: 0 2px 12px rgba(92,106,196,0.15);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.game-button:hover {
+  background: linear-gradient(90deg, #6C63FF 0%, #5C6AC4 100%);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(92,106,196,0.22);
+}
+#bgVideo {
+  position: fixed;
+  top: 0; left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.6; /* Adjust for effect */
+  pointer-events: none;
+}
